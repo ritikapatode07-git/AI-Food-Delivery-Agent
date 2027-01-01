@@ -1,0 +1,276 @@
+{
+  "name": "My workflow 4",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "responseNodes"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -256,
+        0
+      ],
+      "id": "b18c418d-43ce-4179-af17-0a8e1a0bbe32",
+      "name": "When chat message received",
+      "webhookId": "1daf2ea1-c637-4c48-952c-c3fe83f1359e"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        16,
+        -16
+      ],
+      "id": "377f4f69-8953-41c6-ace4-8eb0aae87e76",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -224,
+        224
+      ],
+      "id": "126e29ff-7c81-4ffd-8152-895ee0d16335",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YLpmxk2y0YV5jYr8",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 90
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        192
+      ],
+      "id": "99537cdc-58bb-41ab-894f-bd2cde243a4c",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1e4_Penthb-kQo3ztRXoPKqVkBViz5mpMUmL6PWNrbyc",
+          "mode": "list",
+          "cachedResultName": "Food Menu & Availability",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1e4_Penthb-kQo3ztRXoPKqVkBViz5mpMUmL6PWNrbyc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 455884330,
+          "mode": "list",
+          "cachedResultName": "Sheet2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1e4_Penthb-kQo3ztRXoPKqVkBViz5mpMUmL6PWNrbyc/edit#gid=455884330"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "=  \t{{ $now.toFormat('dd-MM-yyyy') }}",
+            "Food Item": "AI Agent se Food Item",
+            "Plates Ordered": "AI Agent se Quantity"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Food Item",
+              "displayName": "Food Item",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Plates Ordered",
+              "displayName": "Plates Ordered",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        272,
+        208
+      ],
+      "id": "8a92eef7-b630-4136-a55f-f817a0e351aa",
+      "name": "delivery",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "QVbCxdGnXUgpPQ2Y",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "message": "=🎉 Thank you for choosing our food delivery service!\n\nYour order has been received successfully.\n\nWe are preparing your order. Thank you for ordering with us! 😊",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        400,
+        -48
+      ],
+      "id": "0762f740-594f-4ae7-a1be-bac494f36319",
+      "name": "Chat",
+      "webhookId": "cdd92ddf-ed4c-4faa-ac81-cff233b3402c"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1e4_Penthb-kQo3ztRXoPKqVkBViz5mpMUmL6PWNrbyc",
+          "mode": "list",
+          "cachedResultName": "Food Menu & Availability",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1e4_Penthb-kQo3ztRXoPKqVkBViz5mpMUmL6PWNrbyc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1e4_Penthb-kQo3ztRXoPKqVkBViz5mpMUmL6PWNrbyc/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        464,
+        208
+      ],
+      "id": "66c5ce0a-fa4c-4df7-9872-2931ebba2de6",
+      "name": "Food_menu",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "QVbCxdGnXUgpPQ2Y",
+          "name": "Google Sheets account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "delivery": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Food_menu": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "9613813b-b6ce-40fc-b147-558e901bf311",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "30094b653f2cee142b7239c30f85f5bb488b52c2a1eedfb1e9eabe4ff50332bb"
+  },
+  "nodeGroups": [],
+  "id": "5o9cxKlAHeQkw7cr",
+  "tags": []
+}
